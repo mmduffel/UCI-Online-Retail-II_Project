@@ -13,7 +13,7 @@ The original Excel workbook contains two worksheets:
 - `Year 2009-2010`
 - `Year 2010-2011`
  
-Both worksheets were loaded and combined into one DataFrame before cleaning.
+- Both worksheets were loaded and combined into one DataFrame before cleaning.
  
 ## Data Cleaning Steps
  
