@@ -66,6 +66,26 @@ The notebook creates the following cleaned data file:
  
 The cleaned CSV is approximately 67 MB and is not stored directly in this GitHub repository because it exceeds GitHub's browser upload limit. The cleaned dataset can be reproduced by running `UCI_Online_Retail_II_clean.ipynb`.
 
+
+
+### UCI_Online_Retail_II_EDA.ipynb
+
+Contains the exploratory data analysis (EDA) of the cleaned dataset, including:
+
+- Dataset overview and descriptive statistics
+- Customer purchasing behavior
+- Repeat customer analysis
+- Shopping basket analysis
+- Product popularity and revenue analysis
+- Monthly revenue and transaction trends
+- Country-level transaction analysis
+- Customer-product interaction sparsity
+- EDA visualizations and summary findings
+
+
+  ## Purpose
+ 
+The notebooks in this folder document the data preparation and exploratory analysis used to understand customer purchasing patterns before developing and evaluating recommendation methods.
 ## Planned Source Files
  
 Additional notebooks or scripts may be added for:
