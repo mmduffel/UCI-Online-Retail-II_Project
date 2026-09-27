@@ -4,9 +4,9 @@ This folder contains the Python notebooks and scripts used to prepare, analyze, 
  
 ## Current File
  
-### Data Cleaning Notebook
+### `UCI_Online_Retail_II_cleaned.ipynb`
  
-The data cleaning notebook downloads, loads, combines, cleans, validates, and exports the Online Retail II dataset.
+This data cleaning notebook downloads, loads, combines, cleans, validates, and exports the Online Retail II dataset.
  
 The original Excel workbook contains two worksheets:
  
@@ -60,11 +60,11 @@ The transaction dates range from:
  
 ## Output File
  
-The cleaning notebook creates the following file:
+The notebook creates the following cleaned data file:
  
 `online_retail_clean.csv`
  
-The cleaned CSV is approximately 67 MB and is not stored directly in the GitHub repository because it exceeds GitHub's browser upload limit. The file can be reproduced by running the data cleaning notebook.
+The cleaned CSV is approximately 67 MB and is not stored directly in this GitHub repository because it exceeds GitHub's browser upload limit. The cleaned dataset can be reproduced by running `UCI_Online_Retail_II_cleaned.ipynb`.
  
 ## Planned Source Files
  
