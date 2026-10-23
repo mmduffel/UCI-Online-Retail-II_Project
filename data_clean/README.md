@@ -27,4 +27,4 @@ The following cleaning steps were performed:
 ## File Availability
 
 The cleaned CSV file is approximately 67 MB and is not included in this repository due to file size limitations. 
-The cleaned dataset can be reproduced by running the data cleaning notebook located in the /src/ folder.
+The cleaned dataset can be reproduced by running the data cleaning notebook located in the '/src/' folder.
