@@ -6,7 +6,7 @@ This folder contains the Python notebooks and scripts used to prepare, analyze, 
 
 ### `UCI_Online_Retail_II_clean.ipynb`
 
-This data cleaning notebook downloads, loads, combines, cleans, validates, and exports the Online Retail II dataset.
+This data-cleaning notebook downloads, loads, combines, cleans, validates, and exports the Online Retail II dataset.
 
 The original Excel workbook contains two worksheets:
 
@@ -34,10 +34,10 @@ The following steps were completed:
 13. Verified that `InvoiceDate` was stored in datetime format.
 14. Reviewed country values for consistency.
 15. Removed selected non-product StockCodes:
-   - `POST` for postage
-   - `M` for manual entries
-   - `PADS` for a nonstandard entry
-   - `TEST001` and `TEST002` for test products
+    - `POST` for postage
+    - `M` for manual entries
+    - `PADS` for a nonstandard entry
+    - `TEST001` and `TEST002` for test products
 16. Performed a final validation of the cleaned dataset.
 17. Exported the cleaned data as `online_retail_clean.csv`.
 
@@ -64,13 +64,19 @@ The cleaning notebook creates:
 
 `online_retail_clean.csv`
 
-The cleaned CSV file is approximately 67 MB and is not included in this repository due to file size limitations. The cleaned dataset can be reproduced by running `UCI_Online_Retail_II_clean.ipynb`.
+The cleaned CSV file is approximately 67 MB and is not included in this repository due to file-size limitations.
+
+The cleaned dataset can be reproduced by running:
+
+`UCI_Online_Retail_II_clean.ipynb`
 
 ---
 
 ### `UCI_Online_Retail_II_EDA.ipynb`
 
-Contains the exploratory data analysis (EDA) of the cleaned dataset, including:
+This notebook contains the exploratory data analysis, or EDA, of the cleaned dataset.
+
+The analysis includes:
 
 - Dataset overview and descriptive statistics
 - Customer purchasing behavior
@@ -87,21 +93,103 @@ Contains the exploratory data analysis (EDA) of the cleaned dataset, including:
 - Customer-product matrix sparsity
 - EDA visualizations and summary findings
 
-The EDA examines customer, product, transaction, geographic, and time-based purchasing patterns. It also evaluates customer-product interactions that will be used to support the development and evaluation of recommendation methods.
+The EDA examines customer, product, transaction, geographic, and time-based purchasing patterns.
+
+The analysis also evaluates customer-product interactions that will support the development and evaluation of the recommendation methods.
+
+---
+
+### `Online_Retail_Train_Test_Split_Morgan_Stage4.ipynb`
+
+This notebook contains the Stage 4 random train/test data preparation for the recommendation system.
+
+The notebook:
+
+- Loads the cleaned Online Retail II dataset.
+- Randomly splits the cleaned data into 80% training data and 20% testing data.
+- Uses `random_state=42` to make the split reproducible.
+- Verifies the training and testing dataset sizes.
+- Calculates the percentage assigned to each dataset.
+- Confirms that no transaction records were lost during the split.
+- Previews the training and testing datasets.
+- Prepares the shared training and testing data that will be used by both recommendation methods.
+
+The 80% training dataset will be used to build the recommendation models. The 20% testing dataset will remain separate until model evaluation.
+
+---
+
+### `Online_Retail_Train_Test_Split_Partner_Stage4.ipynb`
+
+This notebook contains the Stage 4 verification of the shared train/test split for the collaborative filtering path.
+
+The notebook:
+
+- Loads the cleaned Online Retail II dataset.
+- Recreates the same random 80% training and 20% testing split.
+- Uses the same `random_state=42`.
+- Verifies the training and testing dataset sizes.
+- Confirms that the training and testing datasets contain matching columns.
+- Previews the shared training and testing data.
+- Prepares the training data for the collaborative filtering model.
+- Keeps the testing data separate for later evaluation.
+
+Using the same random seed and cleaned dataset ensures that the popularity baseline and collaborative filtering models use a consistent train/test split.
+
+---
+
+## Stage 4: Random 80/20 Train/Test Split
+
+During Stage 4, the cleaned Online Retail II dataset was randomly divided into:
+
+- **80% training data**
+- **20% testing data**
+
+A `random_state` of `42` was used to make the split reproducible.
+
+The number 42 is an arbitrary random seed. Its purpose is to ensure that running the code again on the same cleaned dataset produces the same train/test split.
+
+The training data will be used to build the recommendation models. The testing data will remain separate during model development and will be used during the model-evaluation stage.
+
+Both recommendation methods will use the same split:
+
+1. Popularity-Based Recommendation Model
+2. Collaborative Filtering Recommendation Model
+
+Using the same split supports a consistent and fair comparison between the two recommendation methods.
+
+## Stage 4 Dataset Files
+
+The Stage 4 notebooks can generate the following files:
+
+- `online_retail_train_80.csv`
+- `online_retail_test_20.csv`
+
+These generated data files are not required to be stored in the GitHub repository if they exceed the repository's file-size limits.
+
+The exact split can be recreated by running the Stage 4 notebooks with:
+
+- `test_size=0.20`
+- `random_state=42`
+
+---
 
 ## Planned Source Files
 
-Additional notebooks or scripts may be added for:
+Stage 4 train/test data preparation has been completed using a random 80% training and 20% testing split.
 
-- Random sampling and train/test data preparation
-- 70% training / 30% testing split
-- 80% training / 20% testing split
-- Recommendation Method 1
-- Recommendation Method 2
-- Model evaluation and comparison
-- Dashboard preparation
+Additional notebooks or scripts will be added for:
 
-Random sampling will be performed within each year so that transactions from each year are represented in the training and testing datasets.
+1. Popularity-Based Recommendation Model
+2. Collaborative Filtering Recommendation Model
+3. Top-N recommendation generation
+4. Recommendation testing
+5. Model evaluation and comparison
+6. Dashboard preparation
+7. Final model integration
+
+Both recommendation methods will use the same training and testing split to support a consistent comparison.
+
+---
 
 ## Required Python Libraries
 
@@ -110,10 +198,39 @@ The current notebooks use:
 - `pandas`
 - `matplotlib`
 - `seaborn`
+- `scikit-learn`
 - `os`
+
+The Stage 4 notebooks use the following function from scikit-learn:
+
+`sklearn.model_selection.train_test_split`
 
 Google Colab shell commands are also used to download and extract the original dataset.
 
+---
+
 ## Purpose
 
-The notebooks in this folder document the data preparation and exploratory analysis used to understand purchasing behavior before developing and evaluating recommendation methods. The next stage of the project will use random sampling within each year to create training and testing datasets for comparing recommendation approaches.
+The notebooks in this folder document the data preparation, exploratory analysis, and train/test data preparation used to support the development of the Online Retail II recommendation system.
+
+The project workflow currently includes:
+
+1. Data collection
+2. Data cleaning
+3. Exploratory data analysis
+4. Random 80/20 train/test split
+5. Recommendation-model development
+6. Recommendation generation
+7. Model testing
+8. Model evaluation and comparison
+9. Dashboard development
+10. Final project deliverables
+
+Stage 4 established a reproducible random 80% training and 20% testing split using `random_state=42`.
+
+The next stage of the project will develop two recommendation methods:
+
+1. **Popularity-Based Recommendation Model**
+2. **Collaborative Filtering Recommendation Model**
+
+The two models will be trained and evaluated using the same shared data split.
