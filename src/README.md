@@ -99,7 +99,7 @@ The analysis also evaluates customer-product interactions that will support the 
 
 ---
 
-### `Online_Retail_Train_Test_Split_Morgan_Stage4.ipynb`
+### `Online_Retail_Train_Test_Split_Stage4.ipynb`
 
 This notebook contains the Stage 4 random train/test data preparation for the recommendation system.
 
@@ -118,7 +118,7 @@ The 80% training dataset will be used to build the recommendation models. The 20
 
 ---
 
-### `Online_Retail_Train_Test_Split_Partner_Stage4.ipynb`
+### `Online_Retail_Train_Test_Split_Verification_Stage4.ipynb`
 
 This notebook contains the Stage 4 verification of the shared train/test split for the collaborative filtering path.
 
