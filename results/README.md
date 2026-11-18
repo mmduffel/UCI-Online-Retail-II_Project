@@ -1,6 +1,6 @@
 # Results
 
-This folder contains visualizations and model outputs generated during the exploratory data analysis (EDA) and recommendation-model development of the Online Retail II project.
+This folder contains visualizations, recommendation outputs, and model results generated during the exploratory data analysis (EDA) and recommendation-system development of the Online Retail II project.
 
 ## Files
 
@@ -68,6 +68,6 @@ The EDA visualizations summarize important customer, product, transaction, geogr
 
 Stage 5 established the popularity-based recommendation model using the 80% training dataset. Products were ranked according to how frequently they appeared in the training data.
 
-Stage 6 used the popularity model to generate and format the final Top 10 product recommendations. Only the 80% training dataset was used for recommendation generation, while the 20% testing dataset remains separate for later evaluation.
+Stage 6 used the popularity model to generate and clearly format the final Top 10 product recommendations. The recommendations were generated exclusively from the 80% training dataset, while the 20% testing dataset remained separate for later model evaluation.
 
 Additional collaborative filtering results, evaluation metrics, model comparisons, dashboard outputs, and final project results will be added as the project progresses.
