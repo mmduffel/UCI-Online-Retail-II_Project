@@ -234,26 +234,30 @@ Google Colab shell commands are also used to download and extract the original d
 
 ## Purpose
 
-The notebooks in this folder document the data preparation, exploratory analysis, and train/test data preparation used to support the development of the Online Retail II recommendation system.
+The notebooks in this folder document the data preparation, exploratory analysis, train/test preparation, and recommendation-model development for the Online Retail II recommendation system.
 
-The project workflow currently includes:
+The project workflow includes:
 
 1. Data collection
 2. Data cleaning
 3. Exploratory data analysis
 4. Random 80/20 train/test split
 5. Recommendation-model development
-6. Recommendation generation
-7. Model testing
+6. Top-N recommendation generation
+7. Recommendation testing
 8. Model evaluation and comparison
 9. Dashboard development
 10. Final project deliverables
 
 Stage 4 established a reproducible random 80% training and 20% testing split using `random_state=42`.
 
-The next stage of the project will develop two recommendation methods:
+Stage 5 develops two recommendation methods:
 
 1. **Popularity-Based Recommendation Model**
 2. **Collaborative Filtering Recommendation Model**
 
-The two models will be trained and evaluated using the same shared data split.
+Stage 5 Method 1, the Popularity-Based Recommendation Model, has been completed. The model uses the 80% training dataset to determine product popularity, rank products, and generate Top-10 recommendations.
+
+The Collaborative Filtering Recommendation Model will provide the second recommendation method.
+
+Both recommendation methods use the same shared training and testing split to support a consistent and fair comparison during model evaluation.
