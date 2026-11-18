@@ -172,20 +172,43 @@ The exact split can be recreated by running the Stage 4 notebooks with:
 - `random_state=42`
 
 ---
+Stage 5: Method 1 - Popularity Baseline
+Stage5_Method1_Popularity_Baseline.ipynb
+
+This notebook contains Method 1 of Stage 5: the popularity-based recommendation model.
+
+The notebook:
+
+Loads the 80% training dataset created during Stage 4.
+Uses StockCode and Description to identify products.
+Determines product popularity by counting how frequently each product appears in the training data.
+Ranks products from most popular to least popular.
+Generates the Top 10 popularity-based product recommendations.
+Saves the Top 10 recommendations for later model evaluation.
+The popularity baseline uses only the training dataset to prevent information from the 20% testing dataset from influencing model development.
+
+The generated recommendation file is:
+
+popularity_top10_recommendations.csv
+
+This output will be used during the model-evaluation stage to compare the popularity baseline with the collaborative filtering recommendation method.
 
 ## Planned Source Files
 
 Stage 4 train/test data preparation has been completed using a random 80% training and 20% testing split.
 
-Additional notebooks or scripts will be added for:
+Stage 5 Method 1, the Popularity-Based Recommendation Model, has also been completed. The model uses the 80% training dataset to determine product popularity, rank products, and generate Top-10 recommendations.
 
+Completed:
 1. Popularity-Based Recommendation Model
-2. Collaborative Filtering Recommendation Model
-3. Top-N recommendation generation
-4. Recommendation testing
-5. Model evaluation and comparison
-6. Dashboard preparation
-7. Final model integration
+2. Top-N recommendation generation for the popularity baseline
+
+Additional notebooks or scripts will be added for:
+1. Collaborative Filtering Recommendation Model
+2. Recommendation testing
+3. Model evaluation and comparison
+4. Dashboard preparation
+5. Final model integration
 
 Both recommendation methods will use the same training and testing split to support a consistent comparison.
 
