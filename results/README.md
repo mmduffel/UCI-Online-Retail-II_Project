@@ -43,7 +43,22 @@ The file contains:
 - `Popularity_Count` - number of times the product appeared in the training data
 - `Rank` - product popularity ranking
 
-These results are saved for later evaluation and comparison with the collaborative filtering recommendation method.
+These results were saved for later evaluation and comparison with the collaborative filtering recommendation method.
+
+`stage6_popularity_top10_recommendations.csv`
+
+Contains the final Top 10 popularity-based recommendations generated during Stage 6.
+
+The Stage 6 recommendations use the popularity model developed in Stage 5 and are generated exclusively from the 80% training dataset. The 20% testing dataset is not used during recommendation generation.
+
+The final recommendations are formatted to include:
+
+- `Rank` - recommendation ranking
+- `StockCode` - product identifier
+- `Description` - product description
+- `Popularity_Count` - number of times the product appeared in the training data
+
+This file provides the formatted Top-N recommendation output that will be used during later model evaluation and comparison.
 
 ## Purpose
 
@@ -51,6 +66,8 @@ The files in this folder document results generated throughout the Online Retail
 
 The EDA visualizations summarize important customer, product, transaction, geographic, and time-based purchasing patterns.
 
-Stage 5 recommendation outputs are also stored in this folder. The popularity baseline has generated Top-10 product recommendations using the 80% training dataset. These results will later be compared with the collaborative filtering recommendations during model evaluation.
+Stage 5 established the popularity-based recommendation model using the 80% training dataset. Products were ranked according to how frequently they appeared in the training data.
 
-Additional model results, evaluation metrics, comparisons, and dashboard outputs will be added as the project progresses.
+Stage 6 used the popularity model to generate and format the final Top 10 product recommendations. Only the 80% training dataset was used for recommendation generation, while the 20% testing dataset remains separate for later evaluation.
+
+Additional collaborative filtering results, evaluation metrics, model comparisons, dashboard outputs, and final project results will be added as the project progresses.
