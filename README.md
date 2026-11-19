@@ -15,7 +15,7 @@ The cleaned Online Retail II dataset was randomly split into 80% training data a
 
 The final training dataset contains 621,529 observations, and the final testing dataset contains 155,385 observations.
 
-The generated `online_retail_train_80.csv` and `online_retail_test_20.csv` files are not stored in this repository due to the size of the training dataset. Both files can be reproduced by running the Stage 4 train/test split notebook in the `src` folder.
+The generated `online_retail_train_80.csv` and `online_retail_test_20.csv` files are not stored in this repository due to the size of the training dataset. Both files can be reproduced by running the Stage 4 train/test split notebook in the `src` folder using the cleaned dataset.
 
 ## Recommendation Methods
 [Popularity baseline, partner's method, etc.]
