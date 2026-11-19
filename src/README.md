@@ -157,7 +157,7 @@ A `random_state` of `42` was used to make each random split reproducible.
 The year-by-year splits were:
 
 | Year | Total Rows | Training Rows | Testing Rows |
-|------|-----------:|--------------:|-------------:|
+|---|---:|---:|---:|
 | 2009 | 30,216 | 24,172 | 6,044 |
 | 2010 | 380,966 | 304,772 | 76,194 |
 | 2011 | 365,732 | 292,585 | 73,147 |
@@ -184,7 +184,7 @@ Both recommendation methods use the same split:
 1. Popularity-Based Recommendation Model
 2. Collaborative Filtering Recommendation Model
 
-Using the same shared split supports a consistent and fair comparison between the two recommendation methods.
+Using the same shared split supports a consistent comparison between the two recommendation methods.
 
 ---
 
@@ -217,20 +217,23 @@ This notebook contains Method 1 of Stage 5: the popularity-based recommendation 
 
 The notebook:
 
-1. Loads the 80% training dataset created during Stage 4.
-2. Uses `StockCode` and `Description` to identify products.
-3. Determines product popularity by counting how frequently each product appears in the training data.
-4. Ranks products from most popular to least popular.
-5. Generates the Top 10 popularity-based product recommendations.
-6. Saves the Top 10 recommendations for later model evaluation.
+1. Loads the updated 80% training dataset generated from the year-by-year random train/test split in Stage 4.
+2. Verifies that the training dataset contains **621,529 transaction records**.
+3. Uses `StockCode` and `Description` to identify products.
+4. Determines product popularity by counting how frequently each `StockCode` and `Description` combination appears in the training data.
+5. Ranks products from most popular to least popular using `Popularity_Count`.
+6. Generates the Top 10 popularity-based product recommendations.
+7. Saves the Top 10 recommendations for later model evaluation and comparison.
 
-The popularity baseline uses only the training dataset to prevent information from the 20% testing dataset from influencing model development.
+The popularity baseline uses only the training dataset. The 20% testing dataset is not used to calculate product popularity or generate recommendations.
 
 The generated recommendation file is:
 
-`popularity_top10_recommendations.csv`
+`stage5_popularity_top10_recommendations.csv`
 
-This output is stored in the `results` folder and will be used during model evaluation and comparison with the collaborative filtering recommendation method.
+This output is stored in the `results` folder and will be used during later model evaluation and comparison with the collaborative filtering recommendation method.
+
+Time-order constraints will be applied during the evaluation stage so that only information available before each evaluated target purchase is used for prediction.
 
 ---
 
@@ -238,22 +241,25 @@ This output is stored in the `results` folder and will be used during model eval
 
 ### `Stage6_Popularity_Recommendation.ipynb`
 
-This notebook contains the Stage 6 recommendation-generation process for the popularity-based recommendation model.
+This notebook contains the Stage 6 recommendation-generation process for the popularity-based recommendation method.
 
 The notebook:
 
-1. Loads the 80% training dataset created during Stage 4.
-2. Verifies that only the training dataset is used for recommendation generation.
-3. Applies the popularity method developed during Stage 5.
-4. Determines product popularity by counting how frequently each product appears in the training data.
-5. Ranks products from most popular to least popular.
-6. Generates the Top 10 popularity-based product recommendations.
-7. Formats the final recommendations by `Rank`, `StockCode`, `Description`, and `Popularity_Count`.
-8. Saves the final recommendations as `stage6_popularity_top10_recommendations.csv`.
+1. Loads the updated 80% training dataset generated during Stage 4.
+2. Verifies that the training dataset contains **621,529 transaction records**.
+3. Verifies that only the training dataset is used for recommendation generation.
+4. Applies the popularity method developed during Stage 5.
+5. Determines product popularity by counting how frequently each `StockCode` and `Description` combination appears in the training data.
+6. Ranks products from most popular to least popular using `Popularity_Count`.
+7. Generates the Top 10 popularity-based product recommendations.
+8. Formats the final recommendations using `Rank`, `StockCode`, `Description`, and `Popularity_Count`.
+9. Saves the final recommendations as `stage6_popularity_top10_recommendations.csv`.
 
-The 20% testing dataset is not used during recommendation generation and remains separate for later model evaluation.
+The 20% testing dataset is not used to calculate product popularity or generate recommendations and remains separate for later model evaluation.
 
 The Stage 6 recommendation output is stored in the `results` folder.
+
+During evaluation, time-order constraints will be applied so that only information available before each evaluated target purchase is used for prediction.
 
 ---
 
@@ -261,9 +267,9 @@ The Stage 6 recommendation output is stored in the `results` folder.
 
 Stage 4 train/test data preparation has been completed using a random 80% training and 20% testing split performed separately within each transaction year. The yearly portions were combined into final datasets containing **621,529 training observations** and **155,385 testing observations**.
 
-Stage 5 Method 1, the Popularity-Based Recommendation Model, has been completed. The model uses the 80% training dataset to determine product popularity and rank products.
+Stage 5 Method 1, the Popularity-Based Recommendation Model, has been updated and completed using the corrected Stage 4 training dataset containing **621,529 observations**. The method determines product popularity from the training data and ranks products using `Popularity_Count`.
 
-Stage 6 popularity-based recommendation generation has also been completed. The Top 10 recommendations were generated and clearly formatted using only the 80% training dataset.
+Stage 6 popularity-based recommendation generation has also been updated and completed using the corrected training dataset. The final Top 10 recommendations were generated and formatted using only the 80% training data.
 
 ### Completed
 
@@ -279,8 +285,8 @@ Stage 6 popularity-based recommendation generation has also been completed. The 
 
 1. Collaborative Filtering Recommendation Model
 2. Collaborative filtering recommendation generation
-3. Recommendation testing
-4. Model evaluation and comparison
+3. Time-aware recommendation testing using only information available before each target purchase
+4. Model evaluation and comparison using recommendation recall, ranking quality, catalog coverage, novelty, and cold-start results
 5. Dashboard preparation
 6. Final model integration
 
@@ -308,7 +314,7 @@ Google Colab shell commands are also used to download and extract the original d
 
 ## Purpose
 
-The notebooks in this folder document the data preparation, exploratory analysis, train/test preparation, recommendation-model development, and recommendation generation for the Online Retail II recommendation system.
+The notebooks in this folder document the data preparation, exploratory analysis, train/test preparation, recommendation-model development, recommendation generation, testing, and later evaluation for the Online Retail II recommendation system.
 
 The project workflow includes:
 
@@ -319,7 +325,7 @@ The project workflow includes:
 5. Train/test split verification
 6. Recommendation-model development
 7. Top-N recommendation generation
-8. Recommendation testing
+8. Time-aware recommendation testing
 9. Model evaluation and comparison
 10. Dashboard development
 11. Final project deliverables
@@ -331,9 +337,11 @@ Stage 5 develops two recommendation methods:
 1. **Popularity-Based Recommendation Model**
 2. **Collaborative Filtering Recommendation Model**
 
-Stage 5 Method 1, the Popularity-Based Recommendation Model, has been completed. The model uses only the 80% training dataset to determine product popularity and rank products from most popular to least popular.
+Stage 5 Method 1, the Popularity-Based Recommendation Model, has been completed using the corrected 621,529-record training dataset. The method uses only the 80% training data to determine product popularity and rank products from most popular to least popular.
 
-Stage 6 uses the popularity model to generate and clearly format the final Top 10 product recommendations. These recommendations are produced exclusively from the 80% training dataset. The 20% testing dataset remains separate and is not used during recommendation generation.
+Stage 6 uses the popularity method to generate and clearly format the final Top 10 product recommendations using the updated 621,529-record training dataset. These recommendations are produced exclusively from the 80% training data, while the 20% testing data remains separate and is not used during recommendation generation.
+
+During the later evaluation stage, recommendation inputs will be restricted to information available before each evaluated target purchase. The popularity method will serve as the required simple baseline comparison against the second recommendation method.
 The Collaborative Filtering Recommendation Model will provide the second recommendation method.
 
-Both recommendation methods use the same shared training and testing split to support a consistent and fair comparison during later model evaluation.
+Both recommendation methods use the same shared training and testing split to support a consistent comparison during later model evaluation.
