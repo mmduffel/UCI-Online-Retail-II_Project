@@ -10,8 +10,8 @@ This data-cleaning notebook downloads, loads, combines, cleans, validates, and e
 
 The original Excel workbook contains two worksheets:
 
-- `Year 2009-2010`
-- `Year 2010-2011`
+1. `Year 2009-2010`
+2. `Year 2010-2011`
 
 Both worksheets were loaded and combined into one DataFrame before cleaning.
 
@@ -31,13 +31,13 @@ The following steps were completed:
 10. Confirmed that all remaining quantities were positive.
 11. Removed 70 transactions with a price of zero.
 12. Confirmed that all remaining prices were positive.
-13. Verified that `InvoiceDate` was stored in datetime format.
+13. Converted and validated `InvoiceDate` in datetime format and confirmed that no invalid or missing transaction dates remained.
 14. Reviewed country values for consistency.
 15. Removed selected non-product StockCodes:
-    - `POST` for postage
-    - `M` for manual entries
-    - `PADS` for a nonstandard entry
-    - `TEST001` and `TEST002` for test products
+   - `POST` for postage
+   - `M` for manual entries
+   - `PADS` for a nonstandard entry
+   - `TEST001` and `TEST002` for test products
 16. Performed a final validation of the cleaned dataset.
 17. Exported the cleaned data as `online_retail_clean.csv`.
 
@@ -52,6 +52,7 @@ The final cleaned dataset contains:
 - **0 canceled transactions**
 - **0 zero or negative quantities**
 - **0 zero or negative prices**
+- **0 invalid or missing transaction dates**
 
 The transaction dates range from:
 
@@ -106,68 +107,105 @@ This notebook contains the Stage 4 random train/test data preparation for the re
 The notebook:
 
 1. Loads the cleaned Online Retail II dataset.
-2. Randomly splits the cleaned data into 80% training data and 20% testing data.
-3. Uses `random_state=42` to make the split reproducible.
-4. Verifies the training and testing dataset sizes.
-5. Calculates the percentage assigned to each dataset.
-6. Confirms that no transaction records were lost during the split.
-7. Previews the training and testing datasets.
-8. Prepares the shared training and testing data used by both recommendation methods.
+2. Converts `InvoiceDate` to datetime and identifies the transaction year.
+3. Separates transactions by year.
+4. Randomly splits the transactions within each year into 80% training data and 20% testing data.
+5. Uses `random_state=42` to make each random split reproducible.
+6. Combines the yearly training portions into one final training dataset.
+7. Combines the yearly testing portions into one final testing dataset.
+8. Verifies the final training and testing dataset sizes.
+9. Calculates the overall percentage assigned to each dataset.
+10. Confirms that no transaction records were lost.
+11. Previews the final training and testing datasets.
+12. Exports the generated training and testing datasets for use by the recommendation methods.
 
-The 80% training dataset is used to build the recommendation models. The 20% testing dataset remains separate until model evaluation.
+The final combined training dataset contains **621,529 observations**, while the final combined testing dataset contains **155,385 observations**.
+
+The training dataset is used to build the recommendation models. The testing dataset remains separate for later model evaluation.
 
 ---
 
 ### `Online_Retail_Train_Test_Split_Verification_Stage4.ipynb`
 
-This notebook contains the Stage 4 verification of the shared train/test split for the collaborative filtering path.
+This notebook independently verifies the Stage 4 shared train/test split used by both recommendation methods.
 
 The notebook:
 
 1. Loads the cleaned Online Retail II dataset.
-2. Recreates the same random 80% training and 20% testing split.
-3. Uses the same `random_state=42`.
-4. Verifies the training and testing dataset sizes.
-5. Confirms that the training and testing datasets contain matching columns.
-6. Previews the shared training and testing data.
-7. Prepares the training data for the collaborative filtering model.
-8. Keeps the testing data separate for later evaluation.
+2. Recreates the random 80/20 split separately within each year using `random_state=42`.
+3. Verifies the individual 80/20 splits for 2009, 2010, and 2011.
+4. Confirms that the combined datasets contain 621,529 training observations and 155,385 testing observations.
+5. Confirms that no transaction records were lost.
+6. Verifies that the training and testing datasets contain the same eight original columns.
+7. Confirms that no original transaction record appears in both the training and testing datasets.
+8. Previews the shared training and testing data.
+9. Confirms that the split is ready for recommendation-model development and evaluation.
 
-Using the same random seed and cleaned dataset ensures that the popularity baseline and collaborative filtering models use a consistent train/test split.
+Using the same cleaned dataset, year-by-year splitting procedure, and `random_state=42` ensures that the popularity baseline and collaborative filtering methods use a consistent train/test split.
 
-## Stage 4: Random 80/20 Train/Test Split
+---
 
-During Stage 4, the cleaned Online Retail II dataset was randomly divided into:
+## Stage 4: Random 80/20 Train/Test Split by Year
+
+During Stage 4, the cleaned Online Retail II dataset was separated by transaction year. Transactions within each year were then randomly divided into:
 
 - **80% training data**
 - **20% testing data**
 
-A `random_state` of `42` was used to make the split reproducible.
+A `random_state` of `42` was used to make each random split reproducible.
 
-The number 42 is an arbitrary random seed. Its purpose is to ensure that running the code again on the same cleaned dataset produces the same train/test split.
+The year-by-year splits were:
 
-The training data is used to build the recommendation models. The testing data remains separate during model development and will be used during the model-evaluation stage.
+| Year | Total Rows | Training Rows | Testing Rows |
+|------|-----------:|--------------:|-------------:|
+| 2009 | 30,216 | 24,172 | 6,044 |
+| 2010 | 380,966 | 304,772 | 76,194 |
+| 2011 | 365,732 | 292,585 | 73,147 |
+
+After combining the yearly portions, the final datasets contain:
+
+- **Total observations: 776,914**
+- **Training observations: 621,529**
+- **Testing observations: 155,385**
+- **Overall training percentage: 80.0%**
+- **Overall testing percentage: 20.0%**
+
+The verification notebook also confirmed:
+
+- Each year uses approximately an 80/20 split.
+- No records were lost.
+- The training and testing datasets contain matching original columns.
+- No original records overlap between the training and testing datasets.
+
+The training data is used to build the recommendation models. The testing data remains separate during model development and will be used for later evaluation.
 
 Both recommendation methods use the same split:
 
 1. Popularity-Based Recommendation Model
 2. Collaborative Filtering Recommendation Model
 
-Using the same split supports a consistent and fair comparison between the two recommendation methods.
+Using the same shared split supports a consistent and fair comparison between the two recommendation methods.
+
+---
 
 ## Stage 4 Dataset Files
 
-The Stage 4 notebooks can generate:
+The Stage 4 notebook generates:
 
 - `online_retail_train_80.csv`
 - `online_retail_test_20.csv`
 
-These generated data files are not required to be stored in the GitHub repository if they exceed the repository's file-size limits.
+The generated files are not stored in this repository because the training dataset exceeds the repository file-size limit.
 
-The exact split can be recreated using:
+Both datasets can be reproduced by running `Online_Retail_Train_Test_Split_Stage4.ipynb` using the cleaned dataset.
 
-- `test_size=0.20`
-- `random_state=42`
+The split is recreated by:
+
+1. Grouping transactions by year.
+2. Applying `test_size=0.20` separately within each year.
+3. Using `random_state=42`.
+4. Combining the resulting yearly training portions.
+5. Combining the resulting yearly testing portions.
 
 ---
 
@@ -221,7 +259,7 @@ The Stage 6 recommendation output is stored in the `results` folder.
 
 ## Project Development Status
 
-Stage 4 train/test data preparation has been completed using a random 80% training and 20% testing split.
+Stage 4 train/test data preparation has been completed using a random 80% training and 20% testing split performed separately within each transaction year. The yearly portions were combined into final datasets containing **621,529 training observations** and **155,385 testing observations**.
 
 Stage 5 Method 1, the Popularity-Based Recommendation Model, has been completed. The model uses the 80% training dataset to determine product popularity and rank products.
 
@@ -231,10 +269,11 @@ Stage 6 popularity-based recommendation generation has also been completed. The 
 
 1. Data cleaning
 2. Exploratory data analysis
-3. Random 80/20 train/test split
-4. Popularity-Based Recommendation Model
-5. Top-N popularity-based recommendation generation
-6. Stage 6 popularity-based recommendation output
+3. Random 80/20 train/test split within each year
+4. Stage 4 train/test split verification
+5. Popularity-Based Recommendation Model
+6. Top-N popularity-based recommendation generation
+7. Stage 6 popularity-based recommendation output
 
 ### Remaining Project Work
 
@@ -259,7 +298,7 @@ The current notebooks use:
 - `scikit-learn`
 - `os`
 
-The Stage 4 notebooks use the following function from scikit-learn:
+The Stage 4 notebooks use:
 
 `sklearn.model_selection.train_test_split`
 
@@ -276,25 +315,25 @@ The project workflow includes:
 1. Data collection
 2. Data cleaning
 3. Exploratory data analysis
-4. Random 80/20 train/test split
-5. Recommendation-model development
-6. Top-N recommendation generation
-7. Recommendation testing
-8. Model evaluation and comparison
-9. Dashboard development
-10. Final project deliverables
+4. Random 80/20 train/test split within each year
+5. Train/test split verification
+6. Recommendation-model development
+7. Top-N recommendation generation
+8. Recommendation testing
+9. Model evaluation and comparison
+10. Dashboard development
+11. Final project deliverables
 
-Stage 4 established a reproducible random 80% training and 20% testing split using `random_state=42`.
+Stage 4 established a reproducible random 80% training and 20% testing split separately within each transaction year using `random_state=42`. The yearly portions were then combined into the shared training and testing datasets used by both recommendation methods.
 
 Stage 5 develops two recommendation methods:
 
 1. **Popularity-Based Recommendation Model**
 2. **Collaborative Filtering Recommendation Model**
 
-Stage 5 Method 1, the Popularity-Based Recommendation Model, has been completed. The model uses the 80% training dataset to determine product popularity and rank products from most popular to least popular.
+Stage 5 Method 1, the Popularity-Based Recommendation Model, has been completed. The model uses only the 80% training dataset to determine product popularity and rank products from most popular to least popular.
 
-Stage 6 used the popularity model to generate and clearly format the final Top 10 product recommendations. These recommendations were produced exclusively from the 80% training dataset. The 20% testing dataset remained separate and was not used during recommendation generation.
-
+Stage 6 uses the popularity model to generate and clearly format the final Top 10 product recommendations. These recommendations are produced exclusively from the 80% training dataset. The 20% testing dataset remains separate and is not used during recommendation generation.
 The Collaborative Filtering Recommendation Model will provide the second recommendation method.
 
 Both recommendation methods use the same shared training and testing split to support a consistent and fair comparison during later model evaluation.
