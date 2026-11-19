@@ -1,13 +1,13 @@
 # UCI Online Retail II Project
 
 ## Project Overview
-[Your existing project description]
+[ADD project description]
 
 ## Dataset
-[Your existing dataset information]
+[ADD dataset information]
 
 ## Data Cleaning
-[Your existing cleaning information]
+[ADD cleaning information]
 
 ## Train/Test Split
 
