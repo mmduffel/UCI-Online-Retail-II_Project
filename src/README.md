@@ -347,6 +347,7 @@ The output contains:
 - `Cold_Start`
 
 The Stage 7 output is stored in the `results` folder and will be used during Stage 8 to calculate the full popularity-baseline evaluation metrics.
+
 ---
 
 ## Project Development Status
