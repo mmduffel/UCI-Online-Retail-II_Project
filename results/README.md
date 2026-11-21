@@ -101,29 +101,124 @@ Using the updated 621,529-record training dataset, the current popularity-based 
 
 ---
 
+## Stage 7: Popularity Baseline Testing
+
+### `stage7_popularity_test_results.csv`
+
+Contains the target-level testing results for the popularity-based recommendation method.
+
+Stage 7 tested the popularity baseline using the shared 20% testing dataset created during Stage 4. The test transactions were grouped into customer-invoice target purchases so that all products purchased within the same invoice were evaluated together.
+
+A total of **30,578 target invoices** were evaluated using Top-10 popularity recommendations.
+
+### Time-Aware Testing
+
+Because the Stage 4 train/test split was random within each year rather than chronological, Stage 7 explicitly enforced time order during recommendation testing.
+
+For each target purchase:
+
+1. The target `InvoiceDate` was identified.
+2. Only training transactions occurring strictly before the target purchase were eligible for recommendation generation.
+3. The target transaction itself was not used as recommendation input.
+4. Other test transactions were not used as recommendation input.
+5. Training transactions occurring at the same time as or after the target purchase were excluded.
+
+Final validation confirmed:
+
+- **Evaluated target invoices: 30,578**
+- **Future-information violations: 0**
+
+This confirms that recommendation inputs were restricted to information available before each evaluated target purchase.
+
+### Cold-Start Results
+
+A target was classified as a cold-start case when the customer had no eligible training purchase history before the target purchase.
+
+Stage 7 identified:
+
+- **Cold-start targets: 5,205**
+- **Cold-start percentage: 17.02%**
+- **Targets with prior eligible training history: 25,373**
+
+Cold-start cases were retained for later evaluation rather than removed.
+
+### Popularity Testing Results
+
+The popularity baseline generated up to 10 recommendations for each target invoice.
+
+Stage 7 produced:
+
+- **Targets evaluated: 30,578**
+- **Targets with 10 recommendations: 30,577**
+- **Targets with fewer than 10 recommendations: 1**
+- **Targets with at least one matching recommended product: 4,633**
+- **Preliminary Hit Rate@10: 0.1515**
+- **Future-information violations: 0**
+
+The target with fewer than 10 recommendations occurred at the earliest available transaction time, when no earlier training transactions were available for recommendation generation.
+
+The preliminary Hit Rate@10 is included as a Stage 7 validation result. Full recommendation metrics will be calculated during Stage 8.
+
+### Stage 7 Output Structure
+
+The Stage 7 results file contains:
+
+- `Customer ID` - customer associated with the target purchase
+- `Invoice` - target invoice identifier
+- `Target_Date` - date and time of the target purchase
+- `Actual_Products` - products actually purchased in the target invoice
+- `Actual_Product_Count` - number of unique actual products
+- `Recommendations` - time-aware Top-10 popularity recommendations
+- `Recommendation_Count` - number of recommendations available
+- `Matched_Products` - actual products appearing in the recommendation list
+- `Hit` - whether at least one actual product was recommended
+- `Cold_Start` - whether the customer lacked eligible prior training history
+
+The `stage7_popularity_test_results.csv` file will be used during Stage 8 to calculate the full popularity-baseline evaluation metrics.
+
+Stage 8 will evaluate:
+
+- Precision@10
+- Recall@10
+- Hit Rate@10
+- NDCG@10
+- Catalog Coverage
+- Novelty
+- Cold-start performance
+- Uncertainty ranges
+- Weak-case results
+  
+---
+
 ## Purpose
 
 The files in this folder document results generated throughout the Online Retail II project.
 
 The EDA visualizations summarize important customer, product, transaction, geographic, and time-based purchasing patterns.
 
-Stage 5 established the popularity-based recommendation baseline using the corrected 80% training dataset generated from the year-by-year random train/test split in Stage 4. The updated training dataset contains **621,529 transaction records**. Products were ranked according to their `Popularity_Count` values calculated from the training data.
+Stage 5 established the popularity-based recommendation baseline using the corrected 80% training dataset generated from the year-by-year random train/test split in Stage 4. The updated training dataset contains 621,529 transaction records. Products were ranked according to their Popularity_Count values calculated from the training data.
 
 Stage 6 used the popularity method to generate and format the final Top 10 product recommendations. The recommendations were generated exclusively from the updated 80% training dataset, while the 20% testing dataset remained separate and was not used during recommendation generation.
 
-During the later evaluation stage, recommendation inputs will be restricted to information available before each evaluated target purchase. This will prevent future transaction information from being used when evaluating a prediction.
+Stage 7 tested the popularity baseline against held-out target purchases using a time-aware evaluation process. Recommendation inputs were restricted to training transactions occurring strictly before each target purchase. A total of 30,578 target invoices were evaluated, including 5,205 cold-start cases (17.02%).
 
-The popularity method will serve as the required simple baseline comparison against the second recommendation method.
+The popularity baseline produced at least one matching recommended product for 4,633 target invoices, resulting in a preliminary Hit Rate@10 of 0.1515. Final Stage 7 validation confirmed 0 future-information violations.
+
+The Stage 7 results are saved in stage7_popularity_test_results.csv and will be used to calculate the full recommendation metrics during Stage 8.
+
+The popularity method serves as the required simple baseline for comparison with the stronger recommendation methods.
 
 Future results added to this folder will include:
 
-1. Second recommendation-method outputs
-2. Time-aware recommendation testing
-3. Recommendation recall
-4. Ranking-quality results
+1. Item-to-item collaborative-filtering outputs
+2. Market-basket recommendation outputs
+3. Precision@10 and Recall@10
+4. NDCG@10 ranking-quality results
 5. Catalog coverage
 6. Recommendation novelty
 7. New-user and new-product cold-start results
-8. Model comparison results
-9. Dashboard outputs
-10. Final project results
+8. Bootstrap uncertainty ranges
+9. Weak-case/error analysis
+10. Final model-comparison results
+11. Dashboard outputs
+12. Final project results
