@@ -177,14 +177,19 @@ The verification notebook also confirmed:
 - The training and testing datasets contain matching original columns.
 - No original records overlap between the training and testing datasets.
 
-The training data is used to build the recommendation models. The testing data remains separate during model development and will be used for later evaluation.
+The training data is used to build the recommendation methods, while the testing data remains separate from model development and recommendation generation.
 
-Both recommendation methods use the same split:
+The following recommendation methods use the same shared Stage 4 training/testing framework:
 
-1. Popularity-Based Recommendation Model
-2. Collaborative Filtering Recommendation Model
+1. **Popularity-Based Recommendation Model**
+2. **Item-to-Item Collaborative Filtering Model**
+3. **Market-Basket Recommendation Method**
 
-Using the same shared split supports a consistent comparison between the two recommendation methods.
+Using the same Stage 4 framework supports a consistent and fair comparison across the recommendation methods.
+
+Because the Stage 4 split is random rather than chronological, Stage 7 explicitly enforces time order during testing. For every evaluated target purchase, recommendation inputs are restricted to training transactions occurring strictly before the target `InvoiceDate`.
+
+The completed Stage 7 popularity-baseline testing confirmed **0 future-information violations**, providing evidence that target or future purchase information was not used to generate the evaluated popularity recommendations.
 
 ---
 
