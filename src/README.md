@@ -263,34 +263,125 @@ During evaluation, time-order constraints will be applied so that only informati
 
 ---
 
+## Stage 7: Popularity Baseline Testing
+
+### `Stage7_Popularity_Testing.ipynb`
+
+This notebook contains the Stage 7 testing process for the popularity-based recommendation baseline.
+
+The notebook evaluates the popularity baseline using the shared 20% testing dataset created during Stage 4.
+
+The notebook:
+
+1. Loads the updated Stage 4 training and testing datasets.
+2. Verifies the expected dataset sizes:
+   - **Training: 621,529 transaction records**
+   - **Testing: 155,385 transaction records**
+3. Validates the expected columns, missing values, and `InvoiceDate` data type.
+4. Uses `K = 10` as the primary Top-K evaluation setting.
+5. Groups the testing data into customer-invoice target purchases.
+6. Creates **30,578 target invoices** for evaluation.
+7. Identifies the actual products purchased in each target invoice.
+8. Identifies cold-start targets where the customer has no eligible training history before the target purchase.
+9. Enforces time-aware testing so recommendation inputs occur strictly before each target purchase.
+10. Generates time-aware Top-10 popularity recommendations using eligible historical training data only.
+11. Compares recommended products with the products actually purchased in each target invoice.
+12. Records matched products and recommendation hits.
+13. Validates that no future information was used.
+14. Saves the target-level results for Stage 8 evaluation.
+
+### Time-Aware Testing Rule
+
+Because the Stage 4 train/test split was random within each year rather than chronological, Stage 7 explicitly enforces time order during testing.
+
+For each target purchase, only training transactions satisfying:
+
+`InvoiceDate < Target_Date`
+
+are eligible to influence the popularity recommendations.
+
+The target transaction itself, other testing transactions, training transactions occurring at the same time as the target, and future training transactions are excluded from recommendation inputs.
+
+### Stage 7 Results
+
+The final Stage 7 validation produced:
+
+- **Evaluated target invoices: 30,578**
+- **Eligible targets with prior training history: 25,373**
+- **Cold-start targets: 5,205**
+- **Cold-start percentage: 17.02%**
+- **Targets with 10 recommendations: 30,577**
+- **Targets with fewer than 10 recommendations: 1**
+- **Targets with at least one recommendation hit: 4,633**
+- **Preliminary Hit Rate@10: 0.1515**
+- **Future-information violations: 0**
+
+The single target with fewer than 10 recommendations occurred at the earliest available transaction timestamp, when no earlier training transactions were available for recommendation generation.
+
+Cold-start targets were retained for later analysis rather than removed.
+
+The preliminary Hit Rate@10 is included as a Stage 7 testing result. Full recommendation metrics will be calculated during Stage 8.
+
+### Stage 7 Output
+
+The notebook generates:
+
+`stage7_popularity_test_results.csv`
+
+The output contains:
+
+- `Customer ID`
+- `Invoice`
+- `Target_Date`
+- `Actual_Products`
+- `Actual_Product_Count`
+- `Recommendations`
+- `Recommendation_Count`
+- `Matched_Products`
+- `Hit`
+- `Cold_Start`
+
+The Stage 7 output is stored in the `results` folder and will be used during Stage 8 to calculate the full popularity-baseline evaluation metrics.
+---
+
 ## Project Development Status
 
-Stage 4 train/test data preparation has been completed using a random 80% training and 20% testing split performed separately within each transaction year. The yearly portions were combined into final datasets containing **621,529 training observations** and **155,385 testing observations**.
+Stage 4 train/test preparation has been completed using a random 80% training and 20% testing split performed separately within each transaction year. The final shared datasets contain **621,529 training observations** and **155,385 testing observations**.
 
-Stage 5 Method 1, the Popularity-Based Recommendation Model, has been updated and completed using the corrected Stage 4 training dataset containing **621,529 observations**. The method determines product popularity from the training data and ranks products using `Popularity_Count`.
+Stage 5 Method 1, the Popularity-Based Recommendation Baseline, has been completed using the corrected Stage 4 training dataset.
 
-Stage 6 popularity-based recommendation generation has also been updated and completed using the corrected training dataset. The final Top 10 recommendations were generated and formatted using only the 80% training data.
+Stage 6 popularity-based recommendation generation has been completed. The final Top 10 popularity recommendations were generated exclusively from eligible training data.
+
+Stage 7 popularity-baseline testing has been completed using a time-aware testing process. A total of **30,578 target invoices** were evaluated, including **5,205 cold-start targets**. The testing process produced **4,633 recommendation hits** and a preliminary **Hit Rate@10 of 0.1515**. Final leakage validation confirmed **0 future-information violations**.
 
 ### Completed
 
 1. Data cleaning
 2. Exploratory data analysis
-3. Random 80/20 train/test split within each year
-4. Stage 4 train/test split verification
-5. Popularity-Based Recommendation Model
-6. Top-N popularity-based recommendation generation
-7. Stage 6 popularity-based recommendation output
+3. Customer purchase-history and shopping-basket analysis
+4. Random 80/20 train/test split within each year
+5. Stage 4 train/test split verification
+6. Popularity-Based Recommendation Model
+7. Top-N popularity-based recommendation generation
+8. Stage 7 time-aware popularity testing
+9. Stage 7 testing-result export and validation
 
 ### Remaining Project Work
 
-1. Collaborative Filtering Recommendation Model
-2. Collaborative filtering recommendation generation
-3. Time-aware recommendation testing using only information available before each target purchase
-4. Model evaluation and comparison using recommendation recall, ranking quality, catalog coverage, novelty, and cold-start results
-5. Dashboard preparation
-6. Final model integration
-
-Both recommendation methods use the same shared training and testing split to support a consistent comparison.
+1. Item-to-Item Collaborative Filtering Model
+2. Item-to-item recommendation generation and testing
+3. Market-Basket Recommendation Method
+4. Market-basket recommendation generation and testing
+5. Stage 8 popularity evaluation
+6. Precision@10, Recall@10, Hit Rate@10, and NDCG@10
+7. Catalog coverage and novelty analysis
+8. Cold-start evaluation
+9. Bootstrap uncertainty ranges
+10. Weak-case/error analysis
+11. Final model comparison
+12. Streamlit dashboard
+13. Final report, ethics and limitations
+14. Presentation and demonstration
 
 ---
 
@@ -314,34 +405,53 @@ Google Colab shell commands are also used to download and extract the original d
 
 ## Purpose
 
-The notebooks in this folder document the data preparation, exploratory analysis, train/test preparation, recommendation-model development, recommendation generation, testing, and later evaluation for the Online Retail II recommendation system.
+The notebooks in this folder document the data preparation, exploratory analysis, train/test preparation, recommendation-model development, recommendation generation, time-aware testing, and evaluation for the Online Retail II recommendation system.
 
 The project workflow includes:
 
 1. Data collection
 2. Data cleaning
 3. Exploratory data analysis
-4. Random 80/20 train/test split within each year
-5. Train/test split verification
-6. Recommendation-model development
-7. Top-N recommendation generation
-8. Time-aware recommendation testing
-9. Model evaluation and comparison
-10. Dashboard development
-11. Final project deliverables
+4. Customer histories and shopping-basket analysis
+5. Random 80/20 train/test split within each year
+6. Train/test split verification
+7. Recommendation-model development
+8. Top-N recommendation generation
+9. Time-aware recommendation testing
+10. Recommendation evaluation and comparison
+11. Dashboard development
+12. Final project deliverables
 
-Stage 4 established a reproducible random 80% training and 20% testing split separately within each transaction year using `random_state=42`. The yearly portions were then combined into the shared training and testing datasets used by both recommendation methods.
+Stage 4 established a reproducible random 80% training and 20% testing split separately within each transaction year using `random_state=42`. The yearly portions were combined into a shared training dataset containing **621,529 observations** and a shared testing dataset containing **155,385 observations**.
 
-Stage 5 develops two recommendation methods:
+Stage 5 includes three recommendation methods:
 
 1. **Popularity-Based Recommendation Model**
-2. **Collaborative Filtering Recommendation Model**
+2. **Item-to-Item Collaborative Filtering Model**
+3. **Market-Basket Recommendation Method**
 
-Stage 5 Method 1, the Popularity-Based Recommendation Model, has been completed using the corrected 621,529-record training dataset. The method uses only the 80% training data to determine product popularity and rank products from most popular to least popular.
+Stage 5 Method 1, the Popularity-Based Recommendation Model, has been completed using the corrected 621,529-record training dataset. The popularity method uses only the training data to calculate product popularity and rank products from most popular to least popular.
 
-Stage 6 uses the popularity method to generate and clearly format the final Top 10 product recommendations using the updated 621,529-record training dataset. These recommendations are produced exclusively from the 80% training data, while the 20% testing data remains separate and is not used during recommendation generation.
+Stage 6 used the popularity method to generate and format the final Top 10 popularity-based product recommendations. These recommendations were generated exclusively from the updated training data, while the 20% testing dataset remained separate and was not used during recommendation generation.
 
-During the later evaluation stage, recommendation inputs will be restricted to information available before each evaluated target purchase. The popularity method will serve as the required simple baseline comparison against the second recommendation method.
-The Collaborative Filtering Recommendation Model will provide the second recommendation method.
+Stage 7 completed time-aware testing of the popularity baseline against held-out target purchases. The 20% testing data was organized into **30,578 customer-invoice target purchases**. For every evaluated target, recommendation inputs were restricted to training transactions occurring strictly before the target `InvoiceDate`.
 
-Both recommendation methods use the same shared training and testing split to support a consistent comparison during later model evaluation.
+Stage 7 identified **5,205 cold-start targets (17.02%)** and **4,633 targets with at least one recommendation hit**, producing a preliminary **Hit Rate@10 of 0.1515**. Final validation found **0 future-information violations**, confirming that target or future transaction information was not used to generate the evaluated recommendations.
+
+The Stage 7 target-level results were saved as `stage7_popularity_test_results.csv` for use during Stage 8.
+
+Stage 8 will calculate the full popularity-baseline evaluation metrics, including:
+
+- Precision@10
+- Recall@10
+- Hit Rate@10
+- NDCG@10
+- Catalog Coverage
+- Novelty
+- Cold-start performance
+- Bootstrap uncertainty ranges
+- Weak-case and error analysis
+
+The popularity method serves as the required simple baseline for comparison with the stronger Item-to-Item Collaborative Filtering and Market-Basket recommendation methods.
+
+All recommendation methods will use the same shared Stage 4 testing framework and consistent evaluation rules to support a fair comparison.
