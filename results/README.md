@@ -76,9 +76,9 @@ The final recommendations are formatted to include:
 
 The 20% testing dataset was not used to calculate product popularity or generate the Stage 6 recommendations.
 
-This file provides the formatted Top-N popularity baseline that will be used during later recommendation evaluation and comparison.
+This file provides the formatted Top-N popularity baseline used during later recommendation evaluation and comparison.
 
-During evaluation, time-order constraints will be applied so that only information available before each evaluated target purchase is used for prediction.
+During evaluation, time-order constraints were applied so that only information available before each evaluated target purchase was used for prediction.
 
 ---
 
@@ -140,7 +140,7 @@ Stage 7 identified:
 - **Cold-start percentage: 17.02%**
 - **Targets with prior eligible training history: 25,373**
 
-Cold-start cases were retained for later evaluation rather than removed.
+Cold-start cases were retained for evaluation rather than removed.
 
 ### Popularity Testing Results
 
@@ -157,7 +157,7 @@ Stage 7 produced:
 
 The target with fewer than 10 recommendations occurred at the earliest available transaction time, when no earlier training transactions were available for recommendation generation.
 
-The preliminary Hit Rate@10 is included as a Stage 7 validation result. Full recommendation metrics will be calculated during Stage 8.
+The preliminary Hit Rate@10 was retained as a Stage 7 validation result and confirmed during the full Stage 8 evaluation.
 
 ### Stage 7 Output Structure
 
@@ -174,20 +174,59 @@ The Stage 7 results file contains:
 - `Hit` - whether at least one actual product was recommended
 - `Cold_Start` - whether the customer lacked eligible prior training history
 
-The `stage7_popularity_test_results.csv` file will be used during Stage 8 to calculate the full popularity-baseline evaluation metrics.
+The `stage7_popularity_test_results.csv` file was used during Stage 8 to calculate the full popularity-baseline evaluation metrics.
 
-Stage 8 will evaluate:
+---
 
-- Precision@10
-- Recall@10
-- Hit Rate@10
-- NDCG@10
-- Catalog Coverage
-- Novelty
-- Cold-start performance
-- Uncertainty ranges
-- Weak-case results
-  
+## Stage 8: Popularity Baseline Evaluation
+
+Stage 8 evaluated the popularity baseline at K = 10 using the Stage 7 time-aware recommendation results.
+
+### Evaluation Results
+
+- Precision@10: **0.0170 (1.70%)**
+- Recall@10: **0.0403 (4.03%)**
+- Hit Rate@10: **0.1515 (15.15%)**
+- NDCG@10: **0.0328**
+- Catalog Coverage: **0.0172 (1.72%)**
+- Novelty@10: **8.3802**
+- Cold-Start Rate: **0.1702 (17.02%)**
+
+The popularity baseline recommended 79 of the 4,593 products in the training catalog, resulting in 1.72% catalog coverage.
+
+### Bootstrap 95% Confidence Intervals
+
+Bootstrap confidence intervals were calculated for the major recommendation metrics using 1,000 bootstrap resamples.
+
+- Recall@10: **0.0388 to 0.0418**
+- Hit Rate@10: **0.1477 to 0.1557**
+- NDCG@10: **0.0317 to 0.0340**
+
+### Weak-Case Analysis
+
+The popularity baseline had no recommendation hit for **25,945 of the 30,578 target invoices (84.85%)**.
+
+Additional weak-case analysis found:
+
+- **5,793 targets (18.94%)** had very limited purchase history, defined as five or fewer prior training records.
+- **5,205 targets (17.02%)** were cold-start cases.
+- **759 targets (2.48%)** contained at least one previously unseen product.
+- **1,604 targets (5.25%)** contained at least one low-popularity product.
+- Recall@10 decreased to **0.0257** for targets containing previously unseen products.
+- Recall@10 decreased to **0.0221** for targets containing low-popularity products.
+- Performance for limited-history and cold-start targets remained similar to the overall popularity-baseline performance.
+
+These results indicate that the popularity baseline is less effective at retrieving new, unseen, and low-popularity products. Its performance remains relatively stable for customers with limited purchase history because the method relies on overall product popularity rather than primarily on individual customer history.
+
+### Stage 8 Result Files
+
+- `stage8_popularity_evaluation_summary.csv`
+- `stage8_popularity_cold_start_comparison.csv`
+- `stage8_popularity_confidence_intervals.csv`
+- `stage8_popularity_weak_case_analysis.csv`
+
+The final direct comparison with the personalized recommendation method will be completed after the personalized-model results are available.
+
 ---
 
 ## Purpose
@@ -196,29 +235,29 @@ The files in this folder document results generated throughout the Online Retail
 
 The EDA visualizations summarize important customer, product, transaction, geographic, and time-based purchasing patterns.
 
-Stage 5 established the popularity-based recommendation baseline using the corrected 80% training dataset generated from the year-by-year random train/test split in Stage 4. The updated training dataset contains 621,529 transaction records. Products were ranked according to their Popularity_Count values calculated from the training data.
+Stage 5 established the popularity-based recommendation baseline using the corrected 80% training dataset generated from the year-by-year random train/test split in Stage 4. The updated training dataset contains 621,529 transaction records. Products were ranked according to their `Popularity_Count` values calculated from the training data.
 
 Stage 6 used the popularity method to generate and format the final Top 10 product recommendations. The recommendations were generated exclusively from the updated 80% training dataset, while the 20% testing dataset remained separate and was not used during recommendation generation.
 
 Stage 7 tested the popularity baseline against held-out target purchases using a time-aware evaluation process. Recommendation inputs were restricted to training transactions occurring strictly before each target purchase. A total of 30,578 target invoices were evaluated, including 5,205 cold-start cases (17.02%).
 
-The popularity baseline produced at least one matching recommended product for 4,633 target invoices, resulting in a preliminary Hit Rate@10 of 0.1515. Final Stage 7 validation confirmed 0 future-information violations.
+The popularity baseline produced at least one matching recommended product for 4,633 target invoices, resulting in a Hit Rate@10 of 0.1515. Final Stage 7 validation confirmed 0 future-information violations.
 
-The Stage 7 results are saved in stage7_popularity_test_results.csv and will be used to calculate the full recommendation metrics during Stage 8.
+The Stage 7 results saved in `stage7_popularity_test_results.csv` were used during Stage 8 to calculate the full popularity-baseline evaluation metrics, bootstrap uncertainty ranges, and weak-case analyses.
+
+Stage 8 evaluated recommendation accuracy, ranking quality, catalog coverage, novelty, cold-start performance, uncertainty, and weak cases for the popularity baseline.
 
 The popularity method serves as the required simple baseline for comparison with the stronger recommendation methods.
+
+### Future Results
 
 Future results added to this folder will include:
 
 1. Item-to-item collaborative-filtering outputs
 2. Market-basket recommendation outputs
-3. Precision@10 and Recall@10
-4. NDCG@10 ranking-quality results
-5. Catalog coverage
-6. Recommendation novelty
-7. New-user and new-product cold-start results
-8. Bootstrap uncertainty ranges
-9. Weak-case/error analysis
-10. Final model-comparison results
-11. Dashboard outputs
-12. Final project results
+3. Direct comparison of the popularity baseline and personalized recommendation method
+4. Cases where the popularity baseline succeeds but the personalized method fails
+5. Cases where the personalized method succeeds but the popularity baseline fails
+6. Final model-comparison results
+7. Dashboard outputs
+8. Final project results
