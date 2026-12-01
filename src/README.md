@@ -421,7 +421,106 @@ These files are stored in the `results` folder.
 The final direct comparison with the personalized recommendation method will be completed after the personalized-model results are available.
 
 ---
+---
 
+## Stage 9: Dashboard Development
+
+### `stage9_md_customer_data_dashboard.ipynb`
+
+This notebook contains the Stage 9 development and validation of the MD customer, data, and popularity-baseline components for the recommendation-system dashboard.
+
+The notebook builds and validates:
+
+1. Customer insights and customer-level summaries
+2. Customer purchase histories
+3. Customer journey and invoice-level purchase information
+4. Monthly purchase and shopping patterns
+5. Day-of-week shopping patterns
+6. Hourly shopping patterns
+7. Popular-product analysis
+8. Date-filtering functionality
+9. Customer search
+10. Product search
+11. Stage 7 popularity recommendation integration
+12. Short explanations for popularity-based recommendations
+13. Stage 8 popularity-baseline model-performance integration
+
+### Customer and Product Dashboard Preparation
+
+The notebook prepares customer-level information including:
+
+- total transactions
+- total items purchased
+- total spending
+- number of unique products purchased
+- first purchase date
+- last purchase date
+- customer purchase duration
+- customer country
+
+Product popularity is summarized using:
+
+- unique transaction count
+- total quantity purchased
+- total sales
+- number of unique customers
+
+Because some StockCodes contain multiple historical product descriptions, StockCode is treated as the unique product identifier. The most frequently occurring description is used as the representative description for dashboard display.
+
+### Date Filtering and Search
+
+A reusable date-filter function allows customer, transaction, product, item, and sales information to be recalculated for a selected time period.
+
+Reusable customer and product search functionality was also developed.
+
+Customer search supports retrieval of customer purchase information using Customer ID.
+
+Product search supports lookup using either:
+
+- StockCode
+- product-description text
+
+### Popularity Recommendation Integration
+
+The Stage 7 target-level recommendation results were integrated into the Stage 9 dashboard workflow.
+
+The Stage 7 results contain:
+
+- **30,578 recommendation targets**
+- **30,577 targets with available recommendations**
+- historical Top-10 popularity recommendations
+- target invoice and target date information
+- recommendation hits
+- cold-start indicators
+
+The pipe-separated recommendation results were converted into dashboard-ready product lists and linked with representative product descriptions.
+
+The dashboard also provides short explanations for popularity recommendations using historical product popularity, including transaction frequency and the number of unique customers purchasing each product.
+
+The explanations describe the popularity-based logic without implying that the recommendations are personalized to an individual customer's preferences.
+
+### Popularity Baseline Model Performance
+
+Stage 8 popularity-baseline evaluation results were integrated for later display in the dashboard.
+
+The integrated performance information includes:
+
+- Precision@10
+- Recall@10
+- Hit Rate@10
+- NDCG@10
+- Catalog Coverage
+- Novelty@10
+- Cold-Start Rate
+- bootstrap 95% confidence intervals
+- cold-start comparison
+- weak-case analysis
+
+The MD Stage 9 components were validated before being transferred into the Streamlit dashboard interface.
+
+The completed customer/data and popularity components will later be integrated with the personalized recommendation and product-relationship components for the final dashboard and model comparison.
+
+---
 ## Project Development Status
 
 Stage 4 train/test preparation has been completed using a random 80% training and 20% testing split performed separately within each transaction year. The final shared datasets contain **621,529 training observations** and **155,385 testing observations**.
@@ -433,6 +532,8 @@ Stage 6 popularity-based recommendation generation has been completed. The final
 Stage 7 popularity-baseline testing has been completed using a time-aware testing process. A total of **30,578 target invoices** were evaluated, including **5,205 cold-start targets**. The testing process produced **4,633 targets with at least one recommendation hit** and a **Hit Rate@10 of 0.1515**. Final leakage validation confirmed **0 future-information violations**.
 
 Stage 8 popularity-baseline evaluation has been completed. The evaluation calculated Precision@10, Recall@10, Hit Rate@10, NDCG@10, Catalog Coverage, Novelty@10, cold-start performance, bootstrap 95% confidence intervals, and weak-case results.
+
+The MD portion of Stage 9 dashboard development has been completed. Customer insights, customer purchase histories, customer journey information, purchase and shopping patterns, popular products, date filtering, customer and product search, Stage 7 popularity recommendation results, recommendation explanations, and Stage 8 popularity-baseline performance results have been developed and validated for integration into the Streamlit dashboard.
 
 ### Completed
 
@@ -451,6 +552,14 @@ Stage 8 popularity-baseline evaluation has been completed. The evaluation calcul
 13. Cold-start evaluation
 14. Bootstrap 95% confidence intervals
 15. Popularity-baseline weak-case analysis
+16. Stage 9 MD customer and data dashboard development
+17. Customer purchase-history and customer-journey dashboard preparation
+18. Interactive date-filtering functionality
+19. Customer and product search functionality
+20. Popular-product dashboard analysis
+21. Stage 7 popularity-recommendation dashboard integration
+22. Popularity-recommendation explanations
+23. Stage 8 popularity-baseline performance integration
 
 ### Remaining Project Work
 
@@ -461,7 +570,7 @@ Stage 8 popularity-baseline evaluation has been completed. The evaluation calcul
 5. Cases where the popularity baseline succeeds but the personalized method fails
 6. Cases where the personalized method succeeds but the popularity baseline fails
 7. Final model comparison
-8. Streamlit dashboard
+8. Integration of MD and partner Streamlit dashboard components
 9. Final report, ethics, and limitations
 10. Presentation and demonstration
 
