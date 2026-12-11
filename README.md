@@ -404,6 +404,32 @@ executed, evaluated, and presented using Python and Google Colab.
 
 ---
 
+## Final Project Report
+
+### Online Retail Recommendation Systems_Data Project.pdf
+
+This PDF contains the final documentation for the
+Online Retail II recommendation-system project.
+
+The report presents the project's methodology,
+recommendation approaches, evaluation results,
+key findings, and conclusions.
+
+The project compares three recommendation methods:
+
+1. Popularity-Based Recommendation Baseline
+2. Item-to-Item Collaborative Filtering
+3. Market-Basket Recommendation Method
+
+The report complements the project notebooks,
+evaluation results, and final Streamlit dashboard.
+
+**Final Project Report:**
+
+[View Final ail%20Recommendation%20Systems_Data%20Project.pdf
+
+---
+
 ## Ethics and Limitations
 
 The project considers several limitations:
