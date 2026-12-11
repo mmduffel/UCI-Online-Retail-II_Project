@@ -249,7 +249,7 @@ The comparison examines differences in recommendation
 accuracy, product coverage, novelty, and performance
 across customer and product scenarios.
 
-**Stage8_ALL3_RecommendationsMmodel_Bootstrap_CI**
+**Stage8_ALL3_RecommendationsModel_Bootstrap_CI**
 
 Contains bootstrap confidence interval results for
 the three recommendation methods.
