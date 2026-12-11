@@ -200,7 +200,13 @@ It identifies product relationships using shopping-basket patterns and associati
 
 These relationships support purchase-based product recommendations.
 
-The Item-to-Item and Market-Basket methods were developed as additional approaches for comparison with the popularity baseline.
+### Partner Recommendation Development
+
+The Item-to-Item Collaborative Filtering and Market-Basket recommendation methods were developed by Azzaya.
+
+Her recommendation-model notebook is stored in the separate `scr_Azzaya/` folder.
+
+The partner's model results were incorporated into the final three-model evaluation and Streamlit dashboard.
 
 ---
 
@@ -320,7 +326,7 @@ The comparison examines:
 - Previously unseen and low-popularity products
 - Detailed weak-case analysis
 
-The comparison highlights differences in recommendation accuracy, product coverage, novelty, and performance across customer and product scenarios.
+The comparison highlights differences in recommendation accuracy, product coverage, novelty, and performance across customer 
 
 **Notebook:**
 
@@ -414,34 +420,51 @@ The repository is organized as follows:
     |   |-- Stage9_ALL3Recommendations_Streamlit_Dashboard.ipynb
     |   |-- README.md
     |
+    |-- scr_Azzaya/
+    |   |-- Azzaya's recommendation-model notebook
+    |
     |-- DATA_DICTIONARY.md
     |-- README.md
 
-The `src` folder contains the project notebooks and additional documentation.
+### Source Code Organization
 
-The `results` folder stores generated outputs, evaluation results, and visualizations.
+**src/**
 
-The `DATA_DICTIONARY.md` documents dataset variables, cleaning rules, evaluation definitions, and limitations.
+Contains the data-cleaning, exploratory analysis, train/test preparation, popularity-baseline, final model-comparison, and integrated Streamlit dashboard notebooks.
+
+**scr_Azzaya/**
+
+Contains Azzaya's notebook for Item-to-Item Collaborative Filtering and Market-Basket recommendation development.
+
+**results/**
+
+Contains generated recommendation outputs, evaluation results, and visualizations.
+
+**DATA_DICTIONARY.md**
+
+Documents the dataset variables, cleaning rules, evaluation definitions, and limitations.
 
 ---
 
 ## Project Status
 
-The main stages of the recommendation-system project
+The main stages of the recommendation-system project have been completed:
+
 - Data collection and cleaning
 - Exploratory data analysis
 - Train/test split and verification
-- Three recommendation methods
+- Popularity-Based Recommendation Baseline
+- Item-to-Item Collaborative Filtering
+- Market-Basket Recommendation Method
 - Popularity-baseline testing and evaluation
 - Bootstrap confidence intervals
 - Cold-start and weak-case analyses
 - Final three-model evaluation and comparison
 - Integrated Streamlit dashboard
 - Dashboard testing and validation
+- Partner recommendation-model notebook added to `scr_Azzaya/`
 
-**Remaining Repository Task:**
-
-The partner's final recommendation-model notebook will be added to the `src` folder before final submission.
+The repository includes both team members' work, the final model comparison, and the integrated Streamlit dashboard.
 
 ---
 
