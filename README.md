@@ -379,6 +379,31 @@ The dashboard was developed and tested to verify data integration, recommendatio
 
 ---
 
+## Project Demonstration Video
+
+The following video demonstrates the execution of our Online Retail II
+recommendation-system project notebooks.
+
+The demonstration includes:
+
+1. Data preparation and exploratory analysis.
+2. Train/test dataset preparation.
+3. Recommendation-model development.
+4. Popularity-Based Recommendations.
+5. Item-to-Item Collaborative Filtering.
+6. Market-Basket Recommendations.
+7. Model evaluation and comparison.
+8. Final three-model Streamlit dashboard.
+
+The video demonstrates how the project was developed,
+executed, evaluated, and presented using Python and Google Colab.
+
+**Watch Our Project Demonstration:**
+
+[Online Retail II Recommendation System - YouTube Demonstration](https://youtu.be/W5klz0BVgUs?si=rR2jJIHfgk2ob4nN)
+
+---
+
 ## Ethics and Limitations
 
 The project considers several limitations:
