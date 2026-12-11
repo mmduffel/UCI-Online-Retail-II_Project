@@ -226,7 +226,7 @@ The results were used during Stage 8 evaluation.
 
 ## Stage 8: Popularity Baseline Evaluation
 
-### Stage_8_Popularity_Baseline_Evaluation.ipynb
+### Stage8_Popularity_Baseline_Evaluation.ipynb
 
 This notebook evaluates the popularity baseline using the Stage 7 target-level testing results.
 
@@ -299,17 +299,69 @@ The output files are stored in the results folder.
 
 ---
 
-## Stage 8: Final Recommendation Model Comparison
+## Stage 8: Final Three-Model Recommendation Evaluation and Comparison
 
-### Stage8_Final_Recommendation_Model_Comparison.ipynb
+### Stage8_ALL3_Recommendation_Models_EvalulationComparison.ipynb
 
-This notebook compares the three recommendation methods:
+This notebook contains the final evaluation and comparison of all three recommendation methods developed for the Online Retail II project:
 
 1. Popularity-Based Recommendation Baseline
 2. Item-to-Item Collaborative Filtering
 3. Market-Basket Recommendation Method
 
-The final comparison includes:
+### Model Evaluation and Comparison
+
+The notebook:
+
+1. Integrates evaluation results from all three recommendation methods.
+2. Compares Precision@10, Recall@10, Hit Rate@10, and NDCG@10.
+3. Compares Catalog Coverage and Novelty.
+4. Examines cold-start recommendation performance.
+5. Compares bootstrap 95% confidence intervals.
+6. Analyzes customers with limited purchase histories.
+7. Evaluates previously unseen and low-popularity products.
+8. Examines detailed weak-case results.
+9. Compares model performance across different recommendation scenarios.
+10. Summarizes the strengths and limitations of each method.
+
+### Purpose
+
+The final comparison evaluates how different recommendation approaches perform using historical purchasing information.
+
+The popularity baseline provides a reference for evaluating the Item-to-Item Collaborative Filtering and Market-Basket recommendation methods.
+
+The comparison highlights differences in recommendation accuracy, product coverage, novelty, and performance across customer and product scenarios.
+
+---
+
+## Stage 9: Final Three-Model Streamlit Dashboard
+
+### Stage9_ALL3Recommendations_Streamlit_Dashboard.ipynb
+
+This notebook contains the final integrated Streamlit dashboard for the Online Retail II recommendation-system project.
+
+The dashboard combines customer purchasing insights, shopping patterns, three recommendation methods, model-performance comparisons, and diagnostic analyses into one interactive application.
+
+### Dashboard Features
+
+The final dashboard includes:
+
+1. Dataset overview and summary metrics.
+2. Interactive date filtering.
+3. Customer search and customer-level insights.
+4. Customer purchase histories and customer journeys.
+5. Monthly, daily, and hourly shopping patterns.
+6. Popular-product analysis.
+7. Product search by StockCode or description.
+8. Popularity-Based Recommendations.
+9. Item-to-Item Collaborative Filtering Recommendations.
+10. Market-Basket Recommendations.
+11. Three-model performance comparison.
+12. Recommendation explanations.
+
+### Model Performance and Evaluation
+
+The dashboard integrates evaluation results for all three recommendation methods, including:
 
 - Precision@10
 - Recall@10
@@ -317,105 +369,43 @@ The final comparison includes:
 - NDCG@10
 - Catalog Coverage
 - Novelty
-- Cold-start performance
 - Bootstrap 95% confidence intervals
+- Cold-start performance
 - Limited-history analysis
 - Previously unseen product analysis
 - Low-popularity product analysis
-- Detailed weak-case comparisons
-
-The comparison examines differences in recommendation accuracy, catalog coverage, novelty, and performance across customer and product scenarios.
-
-The popularity baseline provides a reference for evaluating the Item-to-Item and Market-Basket approaches.
-
----
-
-## Stage 9: Customer and Data Dashboard Development
-
-### stage9_md_customer_data_dashboard.ipynb
-
-This notebook prepares and validates the customer, product, shopping-pattern, and popularity-recommendation components for the Streamlit dashboard.
-
-The components include:
-
-1. Customer insights and purchasing summaries.
-2. Customer purchase histories and journeys.
-3. Monthly, daily, and hourly shopping patterns.
-4. Popular-product analysis.
-5. Interactive date filtering.
-6. Customer search using Customer ID.
-7. Product search using StockCode or description.
-8. Historical Stage 7 popularity recommendations.
-9. Recommendation explanations.
-10. Stage 8 popularity-baseline performance results.
-
-StockCode is used as the unique product identifier. Representative product descriptions are selected from the most frequently occurring descriptions.
-
-### stage9_md_streamlit_dashboard.ipynb
-
-This notebook develops and tests the Streamlit interface for the customer, data, and popularity-baseline components.
-
-The dashboard supports:
-
-- Interactive date filtering.
-- Customer and product searches.
-- Customer purchase histories.
-- Customer journey information.
-- Shopping-pattern visualizations.
-- Popular-product analysis.
-- Historical Top-10 popularity recommendations.
-- Recommendation explanations.
-- Popularity-baseline evaluation metrics.
-- Bootstrap confidence intervals.
-- Cold-start and weak-case analysis.
-
-The MD dashboard components were tested and validated before integration into the final three-model dashboard.
-
----
-
-## Stage 9: Final Three-Model Streamlit Dashboard
-
-### Stage9_ThreeRecommendations_Streamlit_Dashboard.ipynb
-
-This notebook contains the final integrated Streamlit dashboard for the Online Retail II recommendation system.
-
-The dashboard combines customer and shopping insights with the three recommendation methods.
-
-### Dashboard Features
-
-1. Dataset overview and summary metrics.
-2. Interactive date filtering.
-3. Customer search and purchase histories.
-4. Customer journey and shopping-pattern analysis.
-5. Product search and popularity analysis.
-6. Popularity-Based Recommendations.
-7. Item-to-Item Collaborative Filtering Recommendations.
-8. Market-Basket Recommendations.
-9. Three-model performance comparison.
-10. Precision@10, Recall@10, Hit Rate@10, and NDCG@10.
-11. Catalog Coverage and Novelty.
-12. Bootstrap 95% confidence intervals.
-13. Cold-start analysis.
-14. Limited-history analysis.
-15. Previously unseen and low-popularity product analysis.
-16. Detailed weak-case analysis.
-17. Recommendation explanations and diagnostic results.
+- Detailed weak-case analysis
 
 ### Dashboard Validation
 
-The integrated dashboard was developed and tested using Google Colab and Streamlit.
+The final dashboard was developed and tested using Google Colab and Streamlit.
 
 Validation included:
 
-- Dashboard Python syntax checks.
-- Customer and product data verification.
-- Recommendation-result integration.
-- Model-performance integration.
-- Bootstrap confidence interval integration.
-- Cold-start and limited-history verification.
-- Detailed weak-case analysis integration.
+1. Checking dashboard Python syntax.
+2. Verifying customer and product data integration.
+3. Confirming all three recommendation methods were connected.
+4. Verifying model-performance results.
+5. Confirming bootstrap confidence intervals were integrated.
+6. Validating cold-start and limited-history analyses.
+7. Confirming detailed weak-case analyses were connected.
 
-The final dashboard provides an interactive environment for exploring purchasing behavior, reviewing recommendations, and comparing the three recommendation methods.
+### Purpose
+
+The final Streamlit dashboard provides an interactive environment for exploring customer purchasing behavior, reviewing product recommendations, comparing the three recommendation methods, and interpreting model-performance results.
+
+---
+
+## Partner Recommendation Models
+
+The partner's final recommendation-model notebook will be added to this folder.
+
+The notebook contains development and evaluation work for:
+
+1. Item-to-Item Collaborative Filtering
+2. Market-Basket Recommendation Method
+
+The exact filename and notebook description will be added after the final version is uploaded.
 
 ---
 
