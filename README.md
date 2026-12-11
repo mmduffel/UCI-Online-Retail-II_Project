@@ -2,33 +2,55 @@
 
 ## Project Overview
 
-This project analyzes online shopping behavior and develops a recommendation system using the UCI Online Retail II dataset.
+This project analyzes customer purchasing behavior and develops a product recommendation system using the UCI Online Retail II dataset.
 
-The project examines customer purchasing patterns, shopping baskets, product popularity, customer-product interactions, and product relationships. Recommendation methods are developed and compared to determine how past purchasing behavior can support useful product recommendations.
+**Main Research Question:**
 
-The project includes a popularity-based baseline, item-to-item collaborative filtering, and market-basket recommendations. The final recommendation methods will be evaluated using held-out purchase data and recommendation-specific metrics.
+Can past purchases support useful product recommendations without using information from the future?
+
+The project examines customer purchasing patterns, shopping baskets, product popularity, customer-product interactions, and product relationships.
+
+Three recommendation methods were developed and compared:
+
+1. Popularity-Based Recommendation Baseline
+2. Item-to-Item Collaborative Filtering
+3. Market-Basket Recommendation Method
+
+The project includes data preparation, exploratory analysis, recommendation development, time-aware testing, model evaluation, and an integrated Streamlit dashboard.
+
+---
 
 ## Dataset
 
-The project uses the UCI Online Retail II dataset, which contains transaction records from a UK-based online retailer covering December 2009 through December 2011.
+The project uses the UCI Online Retail II dataset, containing transaction records from a UK-based online retailer between December 2009 and December 2011.
 
 The original dataset contains two worksheets:
 
-- `Year 2009-2010`
-- `Year 2010-2011`
+- Year 2009–2010
+- Year 2010–2011
 
-Both worksheets are combined before data cleaning and analysis.
+Both worksheets were combined before cleaning and analysis.
 
-The cleaned dataset contains:
+### Final Cleaned Dataset
 
-- **776,914 transaction records**
-- **8 original variables**
-- **0 missing values**
-- **0 duplicate rows**
-- **0 canceled transactions**
-- **0 zero or negative quantities**
-- **0 zero or negative prices**
-- **0 invalid or missing transaction dates**
+| Description | Result |
+|-------------|-------:|
+| Transaction records | 776,914 |
+| Original variables | 8 |
+| Missing values | 0 |
+| Duplicate rows | 0 |
+| Canceled transactions | 0 |
+| Zero or negative quantities | 0 |
+| Zero or negative prices | 0 |
+| Invalid transaction dates | 0 |
+
+The cleaned transaction period covers December 1, 2009, through December 9, 2011.
+
+**Dataset Source:** UCI Machine Learning Repository
+
+**DOI:** 10.24432/C5CG6D
+
+---
 
 ## Data Dictionary
 
@@ -36,188 +58,399 @@ A complete data dictionary is available in [DATA_DICTIONARY.md](DATA_DICTIONARY.
 
 The data dictionary documents:
 
-- original dataset variables
-- project-derived variables
-- dataset source and citation
-- access date
-- usage and licensing terms
-- data-cleaning rules
-- customer histories and shopping-session definitions
-- train/test dataset definitions
-- recommendation target
-- known limitations and appropriate-use considerations
+- Original dataset variables
+- Project-derived variables
+- Dataset source and citation
+- Data-cleaning rules
+- Customer histories and shopping sessions
+- Train/test dataset definitions
+- Recommendation testing variables
+- Evaluation metrics
+- Known limitations and appropriate use
+
+---
 
 ## Data Cleaning
 
-The original Online Retail II data was cleaned before exploratory analysis and recommendation-system development.
+The original Online Retail II dataset was cleaned before exploratory analysis and recommendation development.
 
 Major cleaning steps included:
 
 1. Combining both original Excel worksheets.
 2. Removing exact duplicate records.
-3. Removing records with missing `Customer ID`.
+3. Removing records with missing Customer IDs.
 4. Removing canceled transactions.
-5. Confirming that remaining quantities were positive.
-6. Removing zero or negative prices.
-7. Removing selected non-product entries such as postage, manual entries, and test products.
-8. Converting and validating `InvoiceDate`.
-9. Confirming that no missing or invalid transaction dates remained.
-10. Performing final data-quality validation.
+5. Removing zero or negative prices.
+6. Confirming positive quantities.
+7. Removing selected non-product StockCodes.
+8. Converting and validating InvoiceDate.
+9. Performing final data-quality validation.
 
-The complete cleaning process is documented in:
+**Notebook:**
 
-`src/UCI_Online_Retail_II_clean.ipynb`
+`src/Stage1-2_LoadandClean_UCI_Online_Retail_II.ipynb`
+
+**Output:**
+
+`online_retail_clean.csv`
+
+---
 
 ## Exploratory Data Analysis
 
-Exploratory data analysis was used to examine:
+Exploratory data analysis examined:
 
-- customer purchasing behavior
-- repeat customers
-- customer purchase histories
-- shopping baskets
-- product popularity
-- product revenue
-- monthly and seasonal purchasing patterns
-- geographic purchasing patterns
-- customer-product interactions
-- customer-product matrix sparsity
+- Customer purchasing behavior
+- Repeat customers
+- Customer purchase histories
+- Shopping baskets
+- Product popularity and revenue
+- Monthly and seasonal purchasing patterns
+- Geographic purchasing patterns
+- Customer-product interactions
+- Customer-product matrix sparsity
 
-Customer purchase histories were organized using `Customer ID`, `Invoice`, and `InvoiceDate`, while individual invoices were used to represent shopping baskets or purchase sessions.
+Customer purchase histories were organized using Customer ID, Invoice, and InvoiceDate.
 
-EDA notebooks and code are located in the `src` folder, while generated visualizations are stored in the `results` folder.
+Individual invoices represent shopping baskets or purchase sessions.
+
+**Notebook:**
+
+`src/Stage3_EDA_UCI_Online_Retail_II.ipynb`
+
+---
 
 ## Train/Test Split
 
-The cleaned Online Retail II dataset was randomly split into 80% training data and 20% testing data separately within each transaction year using `random_state=42`.
+The cleaned dataset was randomly divided into 80% training data and 20% testing data separately within each transaction year.
 
-The year-by-year splits were:
+The split used `random_state=42` for reproducibility.
 
-| Year | Total Rows | Training Rows | Testing Rows |
-|---|---:|---:|---:|
+### Train/Test Results
+
+| Year | Total Rows | Training | Testing |
+|------|-----------:|---------:|--------:|
 | 2009 | 30,216 | 24,172 | 6,044 |
 | 2010 | 380,966 | 304,772 | 76,194 |
 | 2011 | 365,732 | 292,585 | 73,147 |
+| **Total** | **776,914** | **621,529** | **155,385** |
 
-After combining the yearly portions:
+Verification confirmed:
 
-- **Training dataset: 621,529 observations**
-- **Testing dataset: 155,385 observations**
-- **Overall training percentage: 80.0%**
-- **Overall testing percentage: 20.0%**
+- No transaction records were lost.
+- Each year was split approximately 80/20.
+- Training and testing datasets contain matching original columns.
+- No original transaction records overlap between datasets.
+- The split is reproducible using `random_state=42`.
 
-The split uses `random_state=42` for reproducibility.
+**Notebooks:**
 
-Verification confirmed that:
+- `src/Stage4_TestTrain_Online_Retail_II.ipynb`
+- `src/Stage4_TestTrain_Verification_Online_Retail_II.ipynb`
 
-- no transaction records were lost
-- each year has approximately an 80/20 split
-- the training and testing datasets contain matching original columns
-- no original record appears in both training and testing data
-
-The generated files are:
+**Generated Files:**
 
 - `online_retail_train_80.csv`
 - `online_retail_test_20.csv`
 
-These files are not stored in the repository because the training dataset exceeds the repository file-size limit. Both can be reproduced by running the Stage 4 notebook in the `src` folder.
+The generated datasets can be reproduced by running the Stage 4 notebook.
 
-Because the Stage 4 split is random rather than chronological, time order will be enforced explicitly during recommendation testing. For every evaluated target purchase, recommendation inputs will be restricted to information occurring before that target purchase.
+Because the split was random rather than chronological, time-order restrictions were explicitly applied during popularity-baseline testing.
+
+---
 
 ## Recommendation Methods
 
-### Method 1: Popularity Baseline
+Three recommendation methods were developed using historical purchasing information.
 
-The popularity baseline was developed using only the updated 80% training dataset containing **621,529 transaction records**.
+### Method 1: Popularity-Based Recommendation Baseline
 
-Products are identified using `StockCode` and `Description`. Product popularity is measured using `Popularity_Count`, which counts how frequently each product appears in the training data.
+The popularity baseline recommends products based on overall purchasing frequency.
 
-The products are ranked from most popular to least popular, and Top-N recommendations are generated.
+The model:
 
-The updated Stage 5 and Stage 6 popularity results are stored in the `results` folder.
+1. Uses the 621,529-record training dataset.
+2. Identifies products using StockCode and Description.
+3. Calculates product popularity using Popularity_Count.
+4. Ranks products from most popular to least popular.
+5. Generates Top-10 recommendations.
+
+The popularity baseline serves as a reference for comparing the other recommendation methods.
+
+**Notebooks:**
+
+- `src/Stage5_Method1_Popularity_Baseline.ipynb`
+- `src/Stage6_Popularity_Recommendation.ipynb`
 
 ### Method 2: Item-to-Item Collaborative Filtering
 
-The second recommendation method will use customer-product interactions from the training data to calculate item-to-item product similarity.
+Item-to-Item Collaborative Filtering uses customer-product purchasing interactions to identify relationships between products.
 
-Products previously purchased by a customer will be used to identify similar products and generate personalized Top-N recommendations.
+The method recommends products based on similarities between items associated with purchasing behavior.
 
 ### Method 3: Market-Basket Recommendations
 
-The market-basket method will treat each `Invoice` as a shopping basket.
+The Market-Basket method analyzes products purchased together within the same invoice.
 
-Product co-purchase relationships and association rules will be evaluated using measures such as:
+It identifies product relationships using shopping-basket patterns and association measures such as:
 
-- support
-- confidence
-- lift
+- Support
+- Confidence
+- Lift
 
-These relationships will be used to generate additional purchase-based recommendations.
+These relationships support purchase-based product recommendations.
 
-## Testing and Evaluation
+The Item-to-Item and Market-Basket methods were developed as additional approaches for comparison with the popularity baseline.
 
-The recommendation methods will be evaluated using the shared held-out testing framework.
+---
 
-For every target purchase:
+## Recommendation Testing and Evaluation
 
-1. The target `InvoiceDate` will be identified.
-2. Only information occurring before the target purchase will be eligible as recommendation input.
-3. The target transaction itself will not be used as input.
-4. Transactions occurring after the target purchase will not be used as input.
+The recommendation methods were evaluated using held-out purchasing data and recommendation-specific metrics.
 
-Per the project guidance, Top-K evaluation will use `K = 5` or `K = 10`.
+The primary evaluation setting was **K = 10**, representing Top-10 product recommendations.
 
-Evaluation will include:
+### Time-Aware Popularity Testing
 
-- Precision@K
-- Recall@K
-- Hit Rate@K
-- MAP@K or NDCG@K
+Stage 7 evaluated the popularity baseline using customer-invoice target purchases.
+
+To prevent future-information leakage, eligible training transactions were restricted to those occurring strictly before each evaluated target purchase.
+
+**Time-Order Rule:**
+
+`InvoiceDate < Target_Date`
+
+The target transaction itself, future transactions, and transactions occurring at the same timestamp were excluded from popularity recommendation inputs.
+
+### Stage 7 Results
+
+| Measure | Result |
+|---------|-------:|
+| Evaluated target invoices | 30,578 |
+| Targets with prior training history | 25,373 |
+| Cold-start targets | 5,205 |
+| Cold-start percentage | 17.02% |
+| Targets with at least one recommendation hit | 4,633 |
+| Hit Rate@10 | 0.1515 |
+| Future-information violations | 0 |
+
+The results confirmed that no future-information violations occurred during the evaluated popularity-baseline testing.
+
+**Notebook:**
+
+`src/Stage7_Popularity_Testing.ipynb`
+
+---
+
+## Stage 8: Popularity Baseline Evaluation
+
+The popularity baseline was evaluated using:
+
+- Precision@10
+- Recall@10
+- Hit Rate@10
+- NDCG@10
 - Catalog Coverage
 - Novelty
-- New-user and new-product results
-- Weak-case/error analysis
-- Uncertainty ranges for key metrics when practical
+- Cold-start performance
+- Bootstrap 95% confidence intervals
+- Weak-case analysis
 
-The popularity method will serve as the required simple baseline comparison.
+### Popularity Baseline Results
 
-## Dashboard
+| Metric | Result |
+|--------|-------:|
+| Precision@10 | 0.0170 |
+| Recall@10 | 0.0403 |
+| Hit Rate@10 | 0.1515 |
+| NDCG@10 | 0.0328 |
+| Catalog Coverage | 0.0172 |
+| Novelty@10 | 8.3802 |
+| Cold-Start Rate | 0.1702 |
 
-The final project will include a Python and Streamlit dashboard that allows users to explore:
+The popularity baseline recommended 79 unique products from a training catalog containing 4,593 products.
 
-- customer purchase histories
-- shopping patterns
-- popular products
-- personalized recommendations
-- product relationships
-- market-basket relationships
-- date filters
-- recommendation explanations
-- model-performance comparisons
+### Bootstrap 95% Confidence Intervals
+
+Using 1,000 bootstrap resamples:
+
+| Metric | Lower Bound | Upper Bound |
+|--------|------------:|------------:|
+| Recall@10 | 0.0388 | 0.0418 |
+| Hit Rate@10 | 0.1477 | 0.1557 |
+| NDCG@10 | 0.0317 | 0.0340 |
+
+### Weak-Case Findings
+
+The analysis identified:
+
+- 25,945 targets without a recommendation hit.
+- 5,793 targets with limited purchase history.
+- 5,205 cold-start targets.
+- 759 targets containing previously unseen products.
+- 1,604 targets containing low-popularity products.
+
+The popularity baseline had greater difficulty recommending previously unseen and low-popularity products.
+
+**Notebook:**
+
+`src/Stage8_Popularity_Baseline_Evaluation.ipynb`
+
+---
+
+## Stage 8: Final Three-Model Evaluation and Comparison
+
+The final comparison evaluates:
+
+1. Popularity-Based Recommendation Baseline
+2. Item-to-Item Collaborative Filtering
+3. Market-Basket Recommendation Method
+
+The comparison examines:
+
+- Precision@10
+- Recall@10
+- Hit Rate@10
+- NDCG@10
+- Catalog Coverage
+- Novelty
+- Cold-start performance
+- Bootstrap 95% confidence intervals
+- Limited-history analysis
+- Previously unseen and low-popularity products
+- Detailed weak-case analysis
+
+The comparison highlights differences in recommendation accuracy, product coverage, novelty, and performance across customer and product scenarios.
+
+**Notebook:**
+
+`src/Stage8_ALL3_Recommendation_Models_EvalulationComparison.ipynb`
+
+---
+
+## Stage 9: Final Three-Model Streamlit Dashboard
+
+The final project includes an integrated Streamlit dashboard developed using Python, Google Colab, and Streamlit.
+
+The dashboard combines customer purchasing insights, shopping patterns, recommendation results, model-performance comparisons, and diagnostic analyses.
+
+### Dashboard Features
+
+1. Dataset overview and summary metrics.
+2. Interactive date filtering.
+3. Customer search and customer insights.
+4. Customer purchase histories and journeys.
+5. Monthly, daily, and hourly shopping patterns.
+6. Popular-product analysis.
+7. Product search by StockCode or description.
+8. Popularity-Based Recommendations.
+9. Item-to-Item Collaborative Filtering Recommendations.
+10. Market-Basket Recommendations.
+11. Three-model performance comparison.
+12. Recommendation explanations.
+
+### Model Performance and Diagnostics
+
+The dashboard also includes:
+
+- Precision@10
+- Recall@10
+- Hit Rate@10
+- NDCG@10
+- Catalog Coverage
+- Novelty
+- Bootstrap 95% confidence intervals
+- Cold-start analysis
+- Limited-history analysis
+- Previously unseen and low-popularity product analysis
+- Detailed weak-case analysis
+
+The dashboard was developed and tested to verify data integration, recommendation results, performance displays, confidence intervals, and diagnostic analyses.
+
+**Notebook:**
+
+`src/Stage9_ALL3Recommendations_Streamlit_Dashboard.ipynb`
+
+---
 
 ## Ethics and Limitations
 
-The final project will discuss:
+The project considers several limitations:
 
-- popularity bias
-- cold-start limitations
-- high customer-product interaction sparsity
-- data from a single historical retailer
-- customers or behaviors that may be underrepresented
-- appropriate privacy protections
-- risks of inferring sensitive characteristics from purchase behavior
-- possible misuse of recommendation outputs
-- conclusions that the available evidence does not support
+1. **Popularity Bias:** Popular products may be recommended repeatedly, limiting product diversity.
+2. **Cold-Start Limitations:** New customers may have insufficient purchase history.
+3. **Sparse Interactions:** Limited customer-product interactions can affect recommendation quality.
+4. **Historical Data:** Purchasing patterns from 2009–2011 may not represent current shopping behavior.
+5. **Single Retailer:** Results may not generalize to other businesses or industries.
+6. **Product Availability:** New or previously unseen products may be difficult to recommend.
+7. **Privacy:** Customer purchase information should be handled responsibly.
+8. **Sensitive Inferences:** Purchasing behavior should not be used to infer sensitive personal characteristics.
+9. **Future-Information Leakage:** Recommendation evaluation must prevent information after a target purchase from influencing predictions.
+10. **Generalizability:** Offline evaluation results do not guarantee equivalent performance in a production environment.
 
-Purchase behavior will not be used to infer sensitive personal traits.
+The project uses purchasing behavior for educational recommendation-system analysis rather than sensitive personal profiling.
+
+---
 
 ## Repository Structure
 
-```text
-UCI-Online-Retail-II_Project/
-├── data_clean/
-├── data_raw/
-├── results/
-├── src/
-├── DATA_DICTIONARY.md
-└── README.md
+The repository is organized as follows:
+
+    UCI-Online-Retail-II_Project/
+    |
+    |-- data_clean/
+    |-- data_raw/
+    |-- results/
+    |-- src/
+    |   |-- Stage1-2_LoadandClean_UCI_Online_Retail_II.ipynb
+    |   |-- Stage3_EDA_UCI_Online_Retail_II.ipynb
+    |   |-- Stage4_TestTrain_Online_Retail_II.ipynb
+    |   |-- Stage4_TestTrain_Verification_Online_Retail_II.ipynb
+    |   |-- Stage5_Method1_Popularity_Baseline.ipynb
+    |   |-- Stage6_Popularity_Recommendation.ipynb
+    |   |-- Stage7_Popularity_Testing.ipynb
+    |   |-- Stage8_Popularity_Baseline_Evaluation.ipynb
+    |   |-- Stage8_ALL3_Recommendation_Models_EvalulationComparison.ipynb
+    |   |-- Stage9_ALL3Recommendations_Streamlit_Dashboard.ipynb
+    |   |-- README.md
+    |
+    |-- DATA_DICTIONARY.md
+    |-- README.md
+
+The `src` folder contains the project notebooks and additional documentation.
+
+The `results` folder stores generated outputs, evaluation results, and visualizations.
+
+The `DATA_DICTIONARY.md` documents dataset variables, cleaning rules, evaluation definitions, and limitations.
+
+---
+
+## Project Status
+
+The main stages of the recommendation-system project
+- Data collection and cleaning
+- Exploratory data analysis
+- Train/test split and verification
+- Three recommendation methods
+- Popularity-baseline testing and evaluation
+- Bootstrap confidence intervals
+- Cold-start and weak-case analyses
+- Final three-model evaluation and comparison
+- Integrated Streamlit dashboard
+- Dashboard testing and validation
+
+**Remaining Repository Task:**
+
+The partner's final recommendation-model notebook will be added to the `src` folder before final submission.
+
+---
+
+## Project Purpose
+
+The project demonstrates how historical retail purchasing data can support the development and evaluation of different product recommendation methods.
+
+By comparing a popularity baseline, Item-to-Item Collaborative Filtering, and Market-Basket recommendations, the project examines differences in recommendation accuracy, product coverage, novelty, and performance across purchasing scenarios.
+
+The final Streamlit dashboard provides an interactive way to explore customer behavior, review product recommendations, compare model performance, and interpret evaluation findings.
+
+The overall goal is to demonstrate how recommendation methods can be developed and evaluated using historical purchasing information while preventing future-information leakage during prediction.
